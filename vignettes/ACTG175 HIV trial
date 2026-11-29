@@ -1,0 +1,184 @@
+## ACTG 175
+
+library(BART)
+library(survival)
+data(ACTG175)
+library(BART)
+library(denseRFSRC)
+library(rio)
+library(dplyr)
+
+p_leaf_inter_10000 = rio::import("pleaf_inter_10000.csv")
+quantile(p_leaf_inter_10000$pleaf,0.05)
+quantile(p_leaf_inter_10000$pleaf,0.1)
+quantile(p_leaf_inter_10000$pleaf,0.2)
+quantile(p_leaf_inter_10000$pleaf,0.3)
+quantile(p_leaf_inter_10000$pleaf,0.4)
+quantile(p_leaf_inter_10000$pleaf,0.5)
+
+
+
+set.seed(1)
+data = ACTG175
+#data
+data = data %>% filter(arms%in%c(1,3)) # 1054 * 27
+
+
+
+  data(ACTG175)
+  data = ACTG175
+  data
+  data = data %>% filter(arms%in%c(1,3))
+  data[,"arms"] = ifelse(data$arms==3, yes = 0, no = 1)
+
+  data[,"grp"] = ifelse(data$cd40<372&data$age>=34,yes = 1, no = 0)
+
+
+
+  ntree = 500
+  mtry_list = c(6,7)
+  nsplit = c(20)
+  nodesize = 150   #seq(0, 20, 5)  # No.3
+  nodedepth = c(3,4) # No.4  # 0 means NULL
+  # c(0, 10, 15)  # No.5
+  # rf_seed = 1   # No.6
+  den_util = 3.5  ## c(2.5, 3.5, 4.5)  # No.7
+  weight_util = c(50)  #c(0.25, 0.5, 0.75)   # No.8
+  mini_leaf = 50
+  para_list = base::expand.grid(mtry_list, ntree, nodesize, nodedepth, nsplit, den_util, weight_util)
+  colnames(para_list) = c("mtry", "ntree", "nodesize", "nodedepth", "nsplit", "den_util", "weight_util")
+
+  df = para_list    #rio::import(parameter_path)
+
+  nrow_df = nrow(df)
+  membership_list = list()
+  inbag_list = list()
+  flag = 0
+
+  for (para_id in 1:nrow_df){  # nrow_df
+    flag = flag + 1
+    data.tmp = data  # temporary data
+
+    # train model
+    para.mtry = df[para_id, "mtry"]
+    para.ntree = df[para_id, "ntree"]
+    para.nodesize = df[para_id, "nodesize"]
+    para.nodedepth = df[para_id, "nodedepth"]
+    para.nsplit = df[para_id, "nsplit"]
+    para.den_util = df[para_id, "den_util"]
+    para.weight_util = df[para_id, "weight_util"]
+    para.seed = 1  # initalization
+
+    para.ntree.tmp = para.ntree
+
+    formula = as.formula("Surv(days,cens)~age+wtkg+hemo+homo+karnof+preanti+race+gender+symptom+cd40")
+
+    for (k in 0:1){
+      ans.obj.custom3 = tryCatch(expr = {rfsrc(formula = formula, data = data.tmp, ntree = para.ntree, nodesize = para.nodesize, nodedepth = para.nodedepth, seed = -(para.seed+k), mtry=para.mtry, nsplit = para.nsplit, splitrule = "custom5", block.size = NULL, statistics = TRUE, xvar.wt = c(1,1,1,1,1,1,1,1,1,1),forest = TRUE, membership = TRUE, weight_util = (para.weight_util/100), den_util = para.den_util, treatment = data.tmp$arms, perf.type = "none", mini_leaf = mini_leaf)},
+                                 error = function(e){e})
+
+      if (is.list(ans.obj.custom3)){
+        inbag = ans.obj.custom3$inbag
+        predict_membership = ans.obj.custom3$membership
+
+        #arg <- list(na.action="na.impute", prox.dist.type="all")
+        #ans.obj.custom3.predict <- predict.rfsrc(object=ans.obj.custom3, newdata=data.tmp, na.action = arg$na.action, membership=TRUE, proximity = FALSE, treatment_flag = TRUE)
+        #predict_membership = ans.obj.custom3.predict$membership
+
+        membership_list[[flag]] = predict_membership
+        inbag_list[[flag]] = inbag
+        base::rm(ans.obj.custom3)
+        base::rm(ans.obj.custom3.predict)
+        base::rm(inbag)
+        base::rm(predict_membership)
+        base::rm(membership_save_path)
+
+      }
+    }
+
+    base::rm(data.tmp)
+    base::rm(para.den_util)
+    base::rm(para.mtry)
+    base::rm(para.nodedepth)
+    base::rm(para.nodesize)
+    base::rm(para.nsplit)
+    base::rm(para.ntree.tmp)
+    base::rm(para.seed)
+    base::rm(para.weight_util)
+    gc()
+  }
+
+
+  membership = NULL
+  inbag = NULL
+  for (i in 1:length(membership_list)){
+    membership_tmp = membership_list[[i]]
+    membership = cbind(membership, membership_tmp)
+    inbag_tmp = inbag_list[[i]]
+    inbag = cbind(inbag, inbag_tmp)
+  }
+
+  proximity_info = rfsrc_compute_proximity(membership = as.matrix(membership), oob = "ALL")
+  proximity = proximity_info$proximity
+
+  library(kernlab)
+  W_mat = as.kernelMatrix(as.matrix(proximity))
+  sc2 = specc(W_mat, centers=2)
+  cluster2 = as.factor(as.integer(sc2))
+  data[,"kmeans2"] = as.factor(cluster2)
+
+  sc3 = specc(W_mat, centers=3)
+  cluster3 = as.factor(as.integer(sc3))
+  data[,"kmeans3"] = as.factor(cluster3)
+
+  sc4 = specc(W_mat, centers=4)
+  cluster4 = as.factor(as.integer(sc4))
+  data[,"kmeans4"] = as.factor(cluster4)
+
+  sc5 = specc(W_mat, centers=5)
+  cluster5 = as.factor(as.integer(sc5))
+  data[,"kmeans5"] = as.factor(cluster5)
+
+
+  pval_flag = 2
+  result = list()
+
+  for (j in 2:5){
+    x_name = c("age","wtkg","hemo","homo","karnof","preanti","race","gender","symptom","cd40")
+    c_name = paste0("kmeans",j)
+    profiles <- tree_fit(Y=data[,c_name], X=data[,x_name], seed=1234,maxdepth = 2,min_leaf = 200)
+    if(is.null(profiles)){
+      next
+    }
+
+    for (k in 1:length(profiles$trees)){
+      plot_profile(profiles$trees[[k]])
+      dat = predict_path(profiles$trees[[k]], newdata = data)
+
+      data_tmp = dat
+      ## calculate p leaf
+      fit_surv3 = coxph(Surv(days,cens)~arms, data = data_tmp)
+      fit_surv2 = coxph(Surv(days,cens)~leaf*arms, data = data_tmp)
+      pval = as.numeric(na.omit(stats::anova(fit_surv2, fit_surv3)[[4]]))
+
+      fit_surv5 = coxph(Surv(days,cens)~arms+leaf, data = data_tmp)
+      fit_surv4 = coxph(Surv(days,cens)~leaf*arms, data = data_tmp)
+      pval_inter = as.numeric(na.omit(stats::anova(fit_surv4, fit_surv5)[[4]]))
+
+      if(pval_inter < pval_flag){
+        pval_flag = pval_inter
+        result[[1]] = profiles
+        result[[2]] = pval_flag
+        result[[3]] = j
+        result[[4]] = k
+        result[[5]] = pval_inter
+        result[[6]] = data_tmp
+      }
+    }
+  }
+
+  fit_surv5 = coxph(Surv(days,cens)~arms+leaf, data = result[[6]])
+  fit_surv4 = coxph(Surv(days,cens)~leaf*arms, data = result[[6]])
+  stats::anova(fit_surv4, fit_surv5)[[4]]
+
+  plot_profile(result[[1]]$trees[[result[[4]]]])
