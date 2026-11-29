@@ -44289,6 +44289,21 @@ void coxfit6_void( double* time2,   int* status2,int ncx,int nrx,int nry,
 
                                                                                                                    if (count_left <= mini_leaf_patients || count_right <= mini_leaf_patients)
                                                                                                                    {
+                                                                                                                    UNPROTECT(2);
+
+                                                                                                                    R_chk_free(status_copy);
+                                                                                                                    R_chk_free(status_copy_double);
+                                                                                                                    R_chk_free(time_copy);
+                                                                                                                    R_chk_free(doscale);
+
+                                                                                                                    R_chk_free(beta_x1);
+                                                                                                                    R_chk_free(means_x1);
+                                                                                                                    R_chk_free(u_x1);
+                                                                                                                    R_chk_free(loglik_x1);
+                                                                                                                    R_chk_free(sctest_x1);
+                                                                                                                    R_chk_free(imat_x1);
+                                                                                                                    R_chk_free(pred_y1);
+
                                                                                                                     delta = -100;
                                                                                                                     return delta;
                                                                                                                    }
@@ -44591,6 +44606,22 @@ void coxfit6_void( double* time2,   int* status2,int ncx,int nrx,int nry,
 
                                                                                                                    if (count_left <= mini_leaf_patients || count_right <= mini_leaf_patients)
                                                                                                                    {
+
+                                                                                                                    UNPROTECT(2);
+
+                                                                                                                    
+                                                                                                                    R_chk_free(status_copy);
+                                                                                                                    
+                                                                                                                    R_chk_free(time_copy);
+                                                                                                                    R_chk_free(doscale);
+
+                                                                                                                    R_chk_free(beta_x1);
+                                                                                                                    R_chk_free(means_x1);
+                                                                                                                    R_chk_free(u_x1);
+                                                                                                                    R_chk_free(loglik_x1);
+                                                                                                                    R_chk_free(sctest_x1);
+                                                                                                                    R_chk_free(imat_x1);
+                                                                                                                  
                                                                                                                     delta = -100;
                                                                                                                     return delta;
                                                                                                                    }

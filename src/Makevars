@@ -1,0 +1,3 @@
+## Portable OpenMP flags from R. Do not hard-code -fopenmp.
+PKG_CFLAGS = $(SHLIB_OPENMP_CFLAGS)
+PKG_LIBS = $(SHLIB_OPENMP_CFLAGS) $(SHLIB_OPENMP_LIBS)
