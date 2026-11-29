@@ -25,7 +25,7 @@
 \examples{
 \donttest{
 ## load the data
-data(peakVO2, package = "randomForestSRC")
+data(peakVO2, package = "denseRFSRC")
 
 ## random survival forest analysis
 o <- rfsrc(Surv(ttodead, died)~., peakVO2)

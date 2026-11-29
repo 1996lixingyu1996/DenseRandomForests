@@ -1,7 +1,7 @@
 \name{rfsrc}
 \alias{rfsrc}
 \alias{rfsrc.cart}
-\alias{randomForestSRC}
+\alias{denseRFSRC}
 \title{Fast Unified Random Forests for Survival, Regression, and Classification (RF-SRC)}
 \description{
 
@@ -43,9 +43,9 @@ Ishwaran, 2017).
 }
 
 
-This is the main entry point to the \pkg{randomForestSRC}
+This is the main entry point to the \pkg{denseRFSRC}
 package. For more information on OpenMP support and the package as a
-whole, see \code{package?randomForestSRC}.
+whole, see \code{package?denseRFSRC}.
 
 }
 \usage{
@@ -538,7 +538,7 @@ Values returned by the forest depend on the family:
 
 ## veteran data
 ## randomized trial of two treatment regimens for lung cancer
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 v.obj <- rfsrc(Surv(time, status) ~ ., data = veteran, block.size = 1)
 
 ## plot tree number 3
@@ -569,7 +569,7 @@ legend("topright", legend = c("cens.model = km", "cens.model = rfsrc"), fill = c
 
 ## plot CRPS (continuous rank probability score) as function of time
 ## here's how to calculate the CRPS for every time point
-trapz <- randomForestSRC:::trapz
+trapz <- denseRFSRC:::trapz
 time <- v.obj$time.interest
 crps.km <- sapply(1:length(time), function(j) {
   trapz(time[1:j], bs.km[1:j, 2] / diff(range(time[1:j])))
@@ -589,14 +589,14 @@ tune.nodesize(Surv(time,status) ~ ., veteran)
 
 
 ## Primary biliary cirrhosis (PBC) of the liver
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj <- rfsrc(Surv(days, status) ~ ., pbc)
 print(pbc.obj)
 
 
 ## save.memory example for survival
 ## growing many deep trees creates memory issue without this option!
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 print(rfsrc(Surv(days, status) ~ ., pbc, splitrule = "random",
             ntree = 25000, nodesize = 1, save.memory = TRUE))
 
@@ -608,7 +608,7 @@ print(rfsrc(Surv(days, status) ~ ., pbc, splitrule = "random",
 ##------------------------------------------------------------
 
 ## survival where factors have many levels
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 vd <- veteran
 vd$celltype=factor(vd$celltype)
 vd$diagtime=factor(vd$diagtime)
@@ -660,7 +660,7 @@ print(holdout.vimp(Ozone ~ ., data = airquality)$importance)
 ## example of imputation in survival analysis
 ##------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj2 <- rfsrc(Surv(days, status) ~ ., pbc, na.action = "na.impute")
 
 ## same as above but iterate the missing data algorithm
@@ -693,7 +693,7 @@ if (library("survival", logical.return = TRUE)
   }
 
   ## data, formula specifications
-  data(pbc, package = "randomForestSRC")
+  data(pbc, package = "denseRFSRC")
   pbc.na <- na.omit(pbc)  ##remove NA's
   surv.f <- as.formula(Surv(days, status) ~ .)
   pec.f <- as.formula(Hist(days,status) ~ 1)
@@ -734,7 +734,7 @@ if (library("survival", logical.return = TRUE)
 ## WIHS analysis
 ## cumulative incidence function (CIF) for HAART and AIDS stratified by IDU
 
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 wihs.obj <- rfsrc(Surv(time, status) ~ ., wihs, nsplit = 3, ntree = 100)
 plot.competing.risk(wihs.obj)
 cif <- wihs.obj$cif.oob
@@ -803,7 +803,7 @@ ntree <- 25
 n <- nrow(mtcars)
 s.size <- n / 2
 swr <- TRUE
-samp <- randomForestSRC:::make.sample(ntree, n, s.size, swr)
+samp <- denseRFSRC:::make.sample(ntree, n, s.size, swr)
 o <- rfsrc(mpg ~ ., mtcars, bootstrap = "by.user", samp = samp)
 
 ## ------------------------------------------------------------
@@ -814,7 +814,7 @@ o <- rfsrc(mpg ~ ., mtcars, bootstrap = "by.user", samp = samp)
 iris.obj <- rfsrc(Species ~., data = iris)
 
 ## wisconsin prognostic breast cancer data
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast.obj <- rfsrc(status ~ ., data = breast, block.size=1)
 plot(breast.obj)
 
@@ -823,7 +823,7 @@ plot(breast.obj)
 ## ------------------------------------------------------------
 
 ## use Iowa housing data set
-data(housing, package = "randomForestSRC")
+data(housing, package = "denseRFSRC")
 
 ## original data contains lots of missing data, use fast imputation
 ## however see impute for other methods
@@ -854,14 +854,14 @@ print(o)
 ## ------------------------------------------------------------
 
 ## Wisconsin breast cancer example
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 
 ## balanced random forests - brute force
 y <- breast$status
 obdirect <- rfsrc(status ~ ., data = breast, nsplit = 10,
-            case.wt = randomForestSRC:::make.wt(y),
-            sampsize = randomForestSRC:::make.size(y))
+            case.wt = denseRFSRC:::make.wt(y),
+            sampsize = denseRFSRC:::make.size(y))
 print(obdirect)
 print(get.imbalanced.performance(obdirect))
 
@@ -932,7 +932,7 @@ if (library("mlbench", logical.return = TRUE)) {
 ## ------------------------------------------------------------
 
 ## load the data (data is a list)
-data(nutrigenomic, package = "randomForestSRC")
+data(nutrigenomic, package = "denseRFSRC")
 
 ## assemble the multivariate y data
 ydta <- data.frame(diet = nutrigenomic$diet,

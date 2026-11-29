@@ -20,7 +20,7 @@
 ## Standard analysis
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 o <- rfsrc(status ~ ., data = breast, nsplit = 10)
 print(o)

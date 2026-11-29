@@ -246,7 +246,7 @@ plot.quantreg(o, m.target = "disp")
 ## ------------------------------------------------------------
 
 ## use the wine data for illustration
-data(wine, package = "randomForestSRC")
+data(wine, package = "denseRFSRC")
 
 ## run quantile regression
 o <- quantreg(quality ~ ., wine, ntree = 100)
@@ -272,7 +272,7 @@ cat("Brier:", 100 * get.brier.error(yvar, qo.dens), "\n")
 ## ------------------------------------------------------------
 
 ## load the data and do quick and dirty imputation
-data(housing, package = "randomForestSRC")
+data(housing, package = "denseRFSRC")
 housing <- impute(SalePrice ~ ., housing,
          ntree = 50, nimpute = 1, splitrule = "random")
 
@@ -287,7 +287,7 @@ plot.quantreg(o)
 ## ------------------------------------------------------------
 
 ## load the data and do quick and dirty imputation
-data(housing, package = "randomForestSRC")
+data(housing, package = "denseRFSRC")
 housing <- impute(SalePrice ~ ., housing,
          ntree = 50, nimpute = 1, splitrule = "random")
 

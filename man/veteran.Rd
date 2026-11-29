@@ -12,5 +12,5 @@
   Kalbfleisch J. and Prentice R, (1980) \emph{The Statistical
     Analysis of Failure Time Data.}  New York: Wiley.
 }
-\examples{data(veteran, package = "randomForestSRC")}
+\examples{data(veteran, package = "denseRFSRC")}
 \keyword{datasets}

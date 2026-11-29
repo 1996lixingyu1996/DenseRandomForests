@@ -101,7 +101,7 @@ use at least five times the usual number of trees.
 ## use the breast data for illustration
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 f <- as.formula(status ~ .)
 

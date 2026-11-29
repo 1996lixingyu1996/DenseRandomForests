@@ -106,11 +106,11 @@
 \examples{
 \donttest{
 ## veteran data
-data(veteran, package = "randomForestSRC") 
+data(veteran, package = "denseRFSRC") 
 plot.survival(rfsrc(Surv(time, status)~ ., veteran), cens.model = "rfsrc")
 
 ## pbc data
-data(pbc, package = "randomForestSRC") 
+data(pbc, package = "denseRFSRC") 
 pbc.obj <- rfsrc(Surv(days, status) ~ ., pbc)
 
 ## use subset to focus on specific individuals

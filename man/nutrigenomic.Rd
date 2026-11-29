@@ -22,7 +22,7 @@
 ## ------------------------------------------------------------
 
 ## load the data
-data(nutrigenomic, package = "randomForestSRC")
+data(nutrigenomic, package = "denseRFSRC")
 
 ## parse into y and x data
 ydta <- nutrigenomic$lipids

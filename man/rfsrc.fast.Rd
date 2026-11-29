@@ -73,7 +73,7 @@
 ## ------------------------------------------------------------
 
 ## load the Iowa housing data
-data(housing, package = "randomForestSRC")
+data(housing, package = "denseRFSRC")
 
 ## do quick and *dirty* imputation
 housing <- impute(SalePrice ~ ., housing,
@@ -93,7 +93,7 @@ print(o3)
 ## classification 
 ## ------------------------------------------------------------
 
-data(wine, package = "randomForestSRC")
+data(wine, package = "denseRFSRC")
 wine$quality <- factor(wine$quality)
 o <- rfsrc.fast(quality ~ ., wine)
 print(o)
@@ -104,7 +104,7 @@ print(o)
 ## compare pure random splitting to logrank splitting
 ## ------------------------------------------------------------
 
-data(peakVO2, package = "randomForestSRC")
+data(peakVO2, package = "denseRFSRC")
 f <- as.formula(Surv(ttodead, died)~.)
 o1 <- rfsrc.fast(f, peakVO2, perf.type = "none")
 o2 <- rfsrc.fast(f, peakVO2, perf.type = "none", splitrule = "random")
@@ -118,7 +118,7 @@ legend("bottomright", legend = c("random", "logrank"), fill = c(2,4))
 ## competing risks
 ## ------------------------------------------------------------
 
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 o <- rfsrc.fast(Surv(time, status) ~ ., wihs)
 print(o)
 
@@ -126,7 +126,7 @@ print(o)
 ## class imbalanced data using gmean performance
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 f <- as.formula(status ~ .)
 o <- rfsrc.fast(f, breast, perf.type = "gmean")
@@ -138,7 +138,7 @@ print(o)
 ## see imbalanced function for further details
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 f <- as.formula(status ~ .)
 o <- imbalanced(f, breast, fast = TRUE)

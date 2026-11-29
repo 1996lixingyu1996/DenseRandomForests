@@ -176,7 +176,7 @@ For multivariate families, predicted values, VIMP, error rates, and performance 
 ## typical train/testing scenario
 ## ------------------------------------------------------------
 
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 train <- sample(1:nrow(veteran), round(nrow(veteran) * 0.80))
 veteran.grow <- rfsrc(Surv(time, status) ~ ., veteran[train, ]) 
 veteran.pred <- predict(veteran.grow, veteran[-train, ])
@@ -214,7 +214,7 @@ print(head(var.used))
 ## prediction when test data has missing values
 ## ------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 trn <- pbc[1:312,]
 tst <- pbc[-(1:312),]
 o <- rfsrc(Surv(days, status) ~ ., trn)
@@ -268,7 +268,7 @@ print(vimp(o, block.size = 1)$importance)
 ## ------------------------------------------------------------
 
 ## survival analysis but no VIMP
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 o <- rfsrc(Surv(days, status) ~ ., pbc, ntree = 2000)
 
 ## get vimp for a small number of trees
@@ -301,7 +301,7 @@ print(cserror)
 ## in the predict object for classification analyses
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast.obj <- rfsrc(status ~ ., data = breast[(1:100), ])
 breast.pred <- predict(breast.obj, breast[-(1:100), ])
 print(head(breast.pred$predicted))
@@ -315,7 +315,7 @@ print(breast.pred$class)
 ## ------------------------------------------------------------
 
 ## first we convert all x-variables to factors
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 veteran2 <- data.frame(lapply(veteran, factor))
 veteran2$time <- veteran$time
 veteran2$status <- veteran$status
@@ -346,7 +346,7 @@ print(o2.pred$xvar)
 ## ------------------------------------------------------------
 
 ## first we train the forest
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.grow <- rfsrc(Surv(days, status) ~ ., pbc)
 
 ## use predict with outcome = TEST
@@ -381,7 +381,7 @@ print(predict.rfsrc(iris.obj, iris, outcome = "test"))
 
 ## training step
 set.seed(542899)
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 train <- sample(1:nrow(pbc), round(nrow(pbc) * 0.50))
 pbc.out <- rfsrc(Surv(days, status) ~ .,  data=pbc[train, ])
 

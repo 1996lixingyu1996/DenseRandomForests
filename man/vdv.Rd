@@ -12,5 +12,5 @@
   clinical outcome of breast cancer.  \emph{Nature}, \bold{12},
   530--536.
 }
-\examples{data(vdv, package = "randomForestSRC")}
+\examples{data(vdv, package = "denseRFSRC")}
 \keyword{datasets}

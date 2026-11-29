@@ -2,7 +2,7 @@
 \alias{rfsrc.news}
 \title{Show the NEWS file}
 \description{
-  Show the NEWS file of the \pkg{randomForestSRC} package.
+  Show the NEWS file of the \pkg{denseRFSRC} package.
 }
 \usage{
 rfsrc.news(...)

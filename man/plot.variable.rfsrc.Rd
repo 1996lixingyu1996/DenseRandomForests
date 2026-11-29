@@ -152,7 +152,7 @@ For additional flexibility and speed, consider using \code{\link{partial.rfsrc}}
 ## ------------------------------------------------------------
 
 ## survival
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 v.obj <- rfsrc(Surv(time,status)~., veteran, ntree = 100)
 plot.variable(v.obj, plots.per.page = 3)
 plot.variable(v.obj, plots.per.page = 2, xvar.names = c("trt", "karno", "age"))
@@ -175,7 +175,7 @@ boxplot(yhat ~ x, plotthis[["trt"]], xlab = "treatment", ylab = "partial effect"
 
 
 ## competing risks
-data(follic, package = "randomForestSRC")
+data(follic, package = "denseRFSRC")
 follic.obj <- rfsrc(Surv(time, status) ~ ., follic, nsplit = 3, ntree = 100)
 plot.variable(follic.obj, target = 2)
 

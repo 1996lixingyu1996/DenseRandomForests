@@ -226,7 +226,7 @@ print(mtcars.mix$importance)
 ##------------------------------------------------------------
 
 ## Primary biliary cirrhosis (PBC) of the liver
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj <- holdout.vimp(Surv(days, status) ~ ., pbc,
                                 nsplit = 10,
                                 ntree = 1000,
@@ -240,7 +240,7 @@ print(pbc.obj$importance)
 ## WIHS analysis
 ## cumulative incidence function (CIF) for HAART and AIDS stratified by IDU
 
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 wihs.obj <- holdout.vimp(Surv(time, status) ~ ., wihs,
                                  nsplit = 3,
                                  ntree = 100)

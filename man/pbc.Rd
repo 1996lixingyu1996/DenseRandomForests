@@ -18,7 +18,7 @@
 }
 \examples{
 \donttest{
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj <- rfsrc(Surv(days, status) ~ ., pbc, nsplit = 3)
 }
 }

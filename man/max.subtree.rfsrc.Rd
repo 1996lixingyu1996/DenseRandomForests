@@ -102,7 +102,7 @@
 ## first and second order depths for all variables
 ## ------------------------------------------------------------
 
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 v.obj <- rfsrc(Surv(time, status) ~ . , data = veteran)
 v.max <- max.subtree(v.obj)
 

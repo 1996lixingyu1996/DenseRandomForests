@@ -139,7 +139,7 @@
 ## ------------------------------------------------------------
 
 ## default everything - unsupervised splitting
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc1.d <- impute(data = pbc)
 
 ## imputation using outcome splitting
@@ -161,7 +161,7 @@ air3.d <- impute(Ozone ~ ., data = airquality, fast = TRUE)
 ## multivariate missForest imputation
 ## ------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 
 ## missForest algorithm - uses 1 variable at a time for the response
 pbc.d <- impute(data = pbc, mf.q = 1)

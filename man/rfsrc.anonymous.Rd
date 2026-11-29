@@ -80,13 +80,13 @@ print(rfsrc.anonymous(Species ~ ., iris))
 ## ------------------------------------------------------------
 ## survival
 ## ------------------------------------------------------------
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 print(rfsrc.anonymous(Surv(time, status) ~ ., data = veteran))
 
 ## ------------------------------------------------------------
 ## competing risks
 ## ------------------------------------------------------------
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 print(rfsrc.anonymous(Surv(time, status) ~ ., wihs, ntree = 100))
 
 ## ------------------------------------------------------------
@@ -104,7 +104,7 @@ print(rfsrc.anonymous(Multivar(mpg, cyl) ~., data = mtcars))
 ## cases 1 to 312 have no missing values
 ## cases 313 to 418 having missing values
 ## ------------------------------------------------------------
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj <- rfsrc.anonymous(Surv(days, status) ~ ., pbc)
 print(pbc.obj)
 
@@ -120,7 +120,7 @@ print(predict(pbc.obj, pbc[-(1:312),], na.action = "na.random"))
 ## ------------------------------------------------------------
 
 # first we convert all x-variables to factors
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 veteran.factor <- data.frame(lapply(veteran, factor))
 veteran.factor$time <- veteran$time
 veteran.factor$status <- veteran$status

@@ -15,7 +15,7 @@
 }
 \examples{
 ## load wine and convert to a multiclass problem
-data(wine, package = "randomForestSRC")
+data(wine, package = "denseRFSRC")
 wine$quality <- factor(wine$quality)
 }
 \keyword{datasets}

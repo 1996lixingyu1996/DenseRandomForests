@@ -24,5 +24,5 @@
   Pintilie M., (2006) \emph{Competing Risks: A
     Practical Perspective.} West Sussex: John Wiley and Sons.
 }
-\examples{data(hd, package = "randomForestSRC")}
+\examples{data(hd, package = "denseRFSRC")}
 \keyword{datasets}

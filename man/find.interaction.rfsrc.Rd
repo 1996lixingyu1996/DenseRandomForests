@@ -112,7 +112,7 @@
 ## find interactions, survival setting
 ## ------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC") 
+data(pbc, package = "denseRFSRC") 
 pbc.obj <- rfsrc(Surv(days,status) ~ ., pbc, importance = TRUE)
 find.interaction(pbc.obj, method = "vimp", nvar = 8)
 
@@ -120,7 +120,7 @@ find.interaction(pbc.obj, method = "vimp", nvar = 8)
 ## find interactions, competing risks
 ## ------------------------------------------------------------
 
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 wihs.obj <- rfsrc(Surv(time, status) ~ ., wihs, nsplit = 3, ntree = 100,
                        importance = TRUE)
 find.interaction(wihs.obj)

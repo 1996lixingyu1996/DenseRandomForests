@@ -17,7 +17,7 @@
 \examples{
 \donttest{
 ## load the data
-data(housing, package = "randomForestSRC")
+data(housing, package = "denseRFSRC")
 
 ## the original data contains lots of missing data, so impute it
 ## use missForest, can be slow so grow trees with small training sizes

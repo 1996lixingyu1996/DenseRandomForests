@@ -88,7 +88,7 @@ The function \code{tune.nodesize} performs a simplified search by optimizing onl
 ## ------------------------------------------------------------
 
 ## load the data
-data(wine, package = "randomForestSRC")
+data(wine, package = "denseRFSRC")
 wine$quality <- factor(wine$quality)
 
 ## set the sample size manually
@@ -135,7 +135,7 @@ if (library("interp", logical.return = TRUE)) {
 ## - use rfq and perf.type = "gmean" 
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 o <- tune(status ~ ., data = breast, rfq = TRUE, perf.type = "gmean")
 print(o)
@@ -145,7 +145,7 @@ print(o)
 ## tune nodesize for competing risk - wihs data 
 ## ------------------------------------------------------------
 
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 plot(tune.nodesize(Surv(time, status) ~ ., wihs, trace = TRUE)$err)
 
 }}

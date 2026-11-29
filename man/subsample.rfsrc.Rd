@@ -188,7 +188,7 @@ if (library("caret", logical.return = TRUE)) {
 ## survival 
 ## ------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 srv.o <- rfsrc(Surv(days, status) ~ ., pbc)
 srv.smp.o <- subsample(srv.o, B = 100)
 plot(srv.smp.o)

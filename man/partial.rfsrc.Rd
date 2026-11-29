@@ -237,7 +237,7 @@ legend("topleft", legend=levels(iris.obj$yvar), fill = c(1, 2, 4))
 ##
 ## ------------------------------------------------------------
 
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 v.obj <- rfsrc(Surv(time,status)~., veteran, nsplit = 10, ntree = 100)
 
 ## partial effect of age on mortality
@@ -282,7 +282,7 @@ legend("topright", legend = paste0("karnofsky = ", karno), fill = 1:5)
 ##
 ## ------------------------------------------------------------
 
-data(follic, package = "randomForestSRC")
+data(follic, package = "denseRFSRC")
 follic.obj <- rfsrc(Surv(time, status) ~ ., follic, nsplit = 3, ntree = 100)
 
 ## partial effect of age on years lost

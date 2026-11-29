@@ -23,7 +23,7 @@
 }
 \examples{
 \donttest{
-data(follic, package = "randomForestSRC")
+data(follic, package = "denseRFSRC")
 follic.obj <- rfsrc(Surv(time, status) ~ ., follic, nsplit = 3, ntree = 100)
 }
 }

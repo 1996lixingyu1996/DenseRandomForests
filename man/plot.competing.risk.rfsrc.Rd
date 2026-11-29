@@ -51,7 +51,7 @@
 ## follicular cell lymphoma
 ## ------------------------------------------------------------
 
-  data(follic, package = "randomForestSRC")
+  data(follic, package = "denseRFSRC")
   follic.obj <- rfsrc(Surv(time, status) ~ ., follic, nsplit = 3, ntree = 100)
   print(follic.obj)
   plot.competing.risk(follic.obj)
@@ -60,7 +60,7 @@
 ## Hodgkin's Disease
 ## ------------------------------------------------------------
 
-  data(hd, package = "randomForestSRC")
+  data(hd, package = "denseRFSRC")
   hd.obj <- rfsrc(Surv(time, status) ~ ., hd, nsplit = 3, ntree = 100)
   print(hd.obj)
   plot.competing.risk(hd.obj)

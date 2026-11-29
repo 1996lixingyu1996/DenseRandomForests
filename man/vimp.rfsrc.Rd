@@ -91,7 +91,7 @@ print(vimp(iris.obj, c("Sepal.Length", "Petal.Width"), joint = TRUE)$importance)
 ## anti versus permute VIMP with different block sizes
 ## ------------------------------------------------------------
 
-data(pbc, package = "randomForestSRC")
+data(pbc, package = "denseRFSRC")
 pbc.obj <- rfsrc(Surv(days, status) ~ ., pbc)
 
 print(vimp(pbc.obj)$importance)
@@ -104,7 +104,7 @@ print(vimp(pbc.obj, importance="permute", block.size=1)$importance)
 ## see the imbalanced function for more details
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 f <- as.formula(status ~ .)
 o <- rfsrc(f, breast, ntree = 2000)

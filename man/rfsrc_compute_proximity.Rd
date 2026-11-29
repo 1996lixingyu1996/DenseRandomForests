@@ -37,7 +37,7 @@
 
 ## survival - veteran data set but with factors
 ## note that diagtime has many levels
-data(veteran, package = "randomForestSRC")
+data(veteran, package = "denseRFSRC")
 vd <- veteran
 vd$celltype=factor(vd$celltype)
 vd$diagtime=factor(vd$diagtime)
@@ -45,7 +45,7 @@ vd.obj <- rfsrc(Surv(time,status)~., vd, ntree = 100, nodesize = 5)
 plot(get.tree(vd.obj, 3))
 
 ## competing risks
-data(follic, package = "randomForestSRC")
+data(follic, package = "denseRFSRC")
 follic.obj <- rfsrc(Surv(time, status) ~ ., follic, nsplit = 3, ntree = 100)
 plot(get.tree(follic.obj, 2))
 
@@ -60,7 +60,7 @@ plot(get.tree(airq.obj, 10))
 ## two-class imbalanced data (see imbalanced function)
 ## ------------------------------------------------------------
 
-data(breast, package = "randomForestSRC")
+data(breast, package = "denseRFSRC")
 breast <- na.omit(breast)
 f <- as.formula(status ~ .)
 breast.obj <- imbalanced(f, breast)

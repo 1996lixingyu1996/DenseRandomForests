@@ -31,7 +31,7 @@
 }
 \examples{
 \donttest{
-data(wihs, package = "randomForestSRC")
+data(wihs, package = "denseRFSRC")
 wihs.obj <- rfsrc(Surv(time, status) ~ ., wihs, nsplit = 3, ntree = 100)
 }
 }
